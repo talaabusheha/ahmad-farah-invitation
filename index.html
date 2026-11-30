@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ahmad &amp; Farah — 12-1-2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=El+Messiri:wght@400;500;600;700&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Satisfy&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+  <div class="app">
+
+    <!-- 1. Cover Overlay -->
+    <div id="cover" class="cover" role="button" tabindex="0" aria-label="Open wedding invitation">
+      <img src="./finca-assets/seal-cover.webp" alt="Sealed wedding invitation" class="cover-img">
+      <p class="cover-text">This invitation is<br>exclusively for you</p>
+      <video
+        id="seal-video"
+        class="cover-video"
+        src="./finca-assets/seal-open.mp4"
+        poster="./finca-assets/seal-cover.webp"
+        muted
+        playsinline
+        webkit-playsinline
+        preload="auto"
+      ></video>
+    </div>
+
+    <!-- 2. Hero Section -->
+    <section id="hero" class="hero">
+      <video
+        id="hero-video"
+        class="hero-video"
+        src="./finca-assets/hero.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="auto"
+      ></video>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <p class="hero-kicker hero-anim" style="--hd: 0.1s">WE'RE GETTING MARRIED</p>
+        <h1 class="hero-names">
+          <span class="hero-name hero-anim" style="--hd: 0.25s">Ahmad</span>
+          <span class="hero-amp hero-anim" style="--hd: 0.4s">&amp;</span>
+          <span class="hero-name hero-anim" style="--hd: 0.55s">Farah</span>
+        </h1>
+        <div class="hero-divider hero-anim" style="--hd: 0.7s">
+          <span class="hero-divider-line hero-divider-line--wide"></span>
+        </div>
+        <p class="hero-date hero-anim" style="--hd: 0.85s">12-1-2027</p>
+      </div>
+
+      <a href="#rsvp" class="hero-cta hero-anim" style="--hd: 1s">
+        <span class="hero-cta-text">CONFIRM YOUR ATTENDANCE</span>
+        <svg class="hero-chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6"></path>
+        </svg>
+      </a>
+    </section>
+
+    <!-- 3. Arabic Family Invitation -->
+    <section class="fam" id="family" dir="rtl">
+      <div class="fam-frame rv">
+        <div class="fam-border-outer" aria-hidden="true"></div>
+        <div class="fam-border-inner" aria-hidden="true"></div>
+
+        <svg class="fam-corner fam-corner--tl" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+          <path d="M1 30V1H30" stroke="#788261" stroke-width="1.8"/>
+          <circle cx="5.2" cy="5.2" r="2.1" fill="#eeb32b"/>
+          <path d="M9.5 16.5C10.5 12 13.5 9.8 18 9.2" stroke="#788261" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M11 14C11.2 11.3 13 10.2 15.2 10.6C14.7 12.8 13.1 14.1 11 14Z" stroke="#788261" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M14.2 11.2C16.2 9.4 18.4 9.2 19.6 10.3C17.8 11.8 15.8 12.1 14.2 11.2Z" stroke="#788261" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M9.8 19.5C10.2 17.5 11.5 16.2 13.2 16.4C12.7 18.2 11.3 19.3 9.8 19.5Z" stroke="#788261" stroke-width="1" stroke-linejoin="round"/>
+        </svg>
+
+        <svg class="fam-corner fam-corner--tr" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+          <path d="M1 30V1H30" stroke="#788261" stroke-width="1.8"/>
+          <circle cx="5.2" cy="5.2" r="2.1" fill="#eeb32b"/>
+          <path d="M9.5 16.5C10.5 12 13.5 9.8 18 9.2" stroke="#788261" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M11 14C11.2 11.3 13 10.2 15.2 10.6C14.7 12.8 13.1 14.1 11 14Z" stroke="#788261" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M14.2 11.2C16.2 9.4 18.4 9.2 19.6 10.3C17.8 11.8 15.8 12.1 14.2 11.2Z" stroke="#788261" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M9.8 19.5C10.2 17.5 11.5 16.2 13.2 16.4C12.7 18.2 11.3 19.3 9.8 19.5Z" stroke="#788261" stroke-width="1" stroke-linejoin="round"/>
+        </svg>
+
+        <svg class="fam-corner fam-corner--bl" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+          <path d="M1 30V1H30" stroke="#788261" stroke-width="1.8"/>
+          <circle cx="5.2" cy="5.2" r="2.1" fill="#eeb32b"/>
+          <path d="M9.5 16.5C10.5 12 13.5 9.8 18 9.2" stroke="#788261" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M11 14C11.2 11.3 13 10.2 15.2 10.6C14.7 12.8 13.1 14.1 11 14Z" stroke="#788261" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M14.2 11.2C16.2 9.4 18.4 9.2 19.6 10.3C17.8 11.8 15.8 12.1 14.2 11.2Z" stroke="#788261" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M9.8 19.5C10.2 17.5 11.5 16.2 13.2 16.4C12.7 18.2 11.3 19.3 9.8 19.5Z" stroke="#788261" stroke-width="1" stroke-linejoin="round"/>
+        </svg>
+
+        <svg class="fam-corner fam-corner--br" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+          <path d="M1 30V1H30" stroke="#788261" stroke-width="1.8"/>
+          <circle cx="5.2" cy="5.2" r="2.1" fill="#eeb32b"/>
+          <path d="M9.5 16.5C10.5 12 13.5 9.8 18 9.2" stroke="#788261" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M11 14C11.2 11.3 13 10.2 15.2 10.6C14.7 12.8 13.1 14.1 11 14Z" stroke="#788261" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M14.2 11.2C16.2 9.4 18.4 9.2 19.6 10.3C17.8 11.8 15.8 12.1 14.2 11.2Z" stroke="#788261" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M9.8 19.5C10.2 17.5 11.5 16.2 13.2 16.4C12.7 18.2 11.3 19.3 9.8 19.5Z" stroke="#788261" stroke-width="1" stroke-linejoin="round"/>
+        </svg>
+
+        <div class="fam-content">
+          <p class="fam-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+
+          <p class="fam-verse"><span class="fam-ayah-brace">﴿</span>وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ <span class="fam-ayah-end">يَتَفَكَّرُونَ<span class="fam-ayah-brace">﴾</span></span></p>
+          <p class="fam-verse-ref">سُورَةُ الرُّومِ • الآيَة ٢١</p>
+
+          <div class="fam-line-sep" aria-hidden="true"></div>
+
+          <p class="fam-opening">بقلوبٍ يغمرها الفرح والسرور، وبأصدق مشاعر المحبة والامتنان</p>
+
+          <div class="fam-parents">
+            <div class="fam-parent-col">
+              <span class="fam-parent-label">والد العريس</span>
+              <strong class="fam-parent-name">محمد دلول</strong>
+              <span class="fam-parent-spouse">وحرمه</span>
+            </div>
+            <div class="fam-parents-sep" aria-hidden="true"></div>
+            <div class="fam-parent-col">
+              <span class="fam-parent-label">والد العروس</span>
+              <strong class="fam-parent-name">سامي فروانة</strong>
+              <span class="fam-parent-spouse">وحرمه</span>
+            </div>
+          </div>
+
+          <p class="fam-invite-line">يتشرفان بدعوتكم لحضور حفل زفاف نجليهما</p>
+
+          <div class="fam-couple">
+            <span class="fam-couple-name">م. أحمد</span>
+            <span class="fam-amp" dir="ltr">&amp;</span>
+            <span class="fam-couple-name">د. فرح</span>
+          </div>
+
+          <div class="fam-line-sep" aria-hidden="true"></div>
+
+          <div class="fam-when">
+            <div class="fam-when-row">
+              <span class="fam-day">الثلاثاء</span>
+              <span class="fam-when-dot" aria-hidden="true">•</span>
+              <span class="fam-date-num" dir="ltr">12-1-2027</span>
+              <span class="fam-when-dot" aria-hidden="true">•</span>
+              <span class="fam-time">الساعة 6:00 مساءً</span>
+            </div>
+            <div class="fam-gold-line" aria-hidden="true"></div>
+            <p class="fam-venue">قاعة إيليت بالاس — مقابل مخبز اليازجي</p>
+          </div>
+
+          <div class="fam-closing">
+            <p class="fam-blessing">دامت دياركم عامرةً بالأفراح والمسرات</p>
+            <p class="fam-sign">مع خالص المحبة — عائلتا دلول وفروانة</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Countdown Section (Arabic, 4 side-by-side) -->
+    <section id="countdown" class="countdown-section" dir="rtl">
+      <div class="section-inner">
+        <h2 class="section-title section-title--ar section-title--white rv">العد التنازلي</h2>
+        <p class="section-subtitle section-subtitle--ar section-subtitle--white rv" style="--d: 0.1s">لأجمل أيام حياتنا</p>
+
+        <div class="countdown-grid countdown-grid--row">
+          <div class="countdown-box rvs" style="--d: 0.1s">
+            <span class="countdown-number" id="cd-days" dir="ltr">0</span>
+            <span class="countdown-label">يوم</span>
+          </div>
+          <div class="countdown-box rvs" style="--d: 0.16s">
+            <span class="countdown-number" id="cd-hours" dir="ltr">00</span>
+            <span class="countdown-label">ساعة</span>
+          </div>
+          <div class="countdown-box rvs" style="--d: 0.22s">
+            <span class="countdown-number" id="cd-minutes" dir="ltr">00</span>
+            <span class="countdown-label">دقيقة</span>
+          </div>
+          <div class="countdown-box rvs" style="--d: 0.28s">
+            <span class="countdown-number" id="cd-seconds" dir="ltr">00</span>
+            <span class="countdown-label">ثانية</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Save the Date Artwork -->
+    <section id="save-the-date" class="section section--compact">
+      <div class="section-inner">
+        <div class="save-date-frame rvs">
+          <img src="./finca-assets/save-the-date.jpg" alt="Save the Date 12-1" class="save-date-img">
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RSVP (Arabic) -->
+    <section id="rsvp" class="section" dir="rtl">
+      <div class="section-inner">
+        <img src="./finca-assets/rings.webp" alt="خواتم الزفاف" class="rings-img rvs">
+        <h2 class="section-title section-title--ar rv">تأكيد الحضور</h2>
+        <p class="section-subtitle section-subtitle--ar rv" style="--d: 0.08s">يسعدنا حضوركم ومشاركتنا فرحتنا</p>
+
+        <div class="card card--white rsvp-card rsvp-card--ar rv" style="--d: 0.15s">
+          <!-- RSVP Form -->
+          <form id="rsvp-form" class="rsvp-form" novalidate>
+            <div class="form-group">
+              <label for="rsvp-name" class="form-label">الاسم الكامل <span class="req">*</span></label>
+              <input id="rsvp-name" name="name" type="text" class="form-input" placeholder="اكتب اسمك الكريم" required>
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">هل ستحضر الحفل؟ <span class="req">*</span></span>
+              <div class="radio-group">
+                <label class="custom-radio">
+                  <input type="radio" name="attendance" value="yes">
+                  <span class="radio-circle"></span>
+                  <span class="radio-text">نعم، سأحضر بكل سرور</span>
+                </label>
+                <label class="custom-radio">
+                  <input type="radio" name="attendance" value="no">
+                  <span class="radio-circle"></span>
+                  <span class="radio-text">أعتذر عن الحضور</span>
+                </label>
+              </div>
+            </div>
+
+            <div id="attending-fields" class="attending-fields hidden">
+              <div class="form-group">
+                <label for="rsvp-guests" class="form-label">عدد الضيوف (شاملاً أنت)</label>
+                <input id="rsvp-guests" name="guests" type="number" min="1" max="10" value="1" class="form-input">
+              </div>
+
+              <div id="companions-container" class="companions-container"></div>
+
+              <div class="form-group dietary-group">
+                <div class="dietary-heading">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path>
+                    <path d="M12 9v4"></path>
+                    <path d="M12 17h.01"></path>
+                  </svg>
+                  <span>الحساسية الغذائية والأنظمة الخاصة</span>
+                </div>
+                <p class="dietary-sub">يهمّنا معرفة أي حساسية أو نظام غذائي خاص لضمان راحتكم. اختر كل ما ينطبق:</p>
+
+                <div class="checkbox-grid">
+                  <label class="custom-checkbox">
+                    <input type="checkbox" name="allergies" value="خالٍ من الغلوتين / السيلياك">
+                    <span class="checkbox-box">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5"></path>
+                      </svg>
+                    </span>
+                    <span class="checkbox-text">خالٍ من الغلوتين / السيلياك</span>
+                  </label>
+
+                  <label class="custom-checkbox">
+                    <input type="checkbox" name="allergies" value="خالٍ من اللاكتوز">
+                    <span class="checkbox-box">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5"></path>
+                      </svg>
+                    </span>
+                    <span class="checkbox-text">خالٍ من اللاكتوز</span>
+                  </label>
+
+                  <label class="custom-checkbox">
+                    <input type="checkbox" name="allergies" value="نباتي">
+                    <span class="checkbox-box">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5"></path>
+                      </svg>
+                    </span>
+                    <span class="checkbox-text">نباتي</span>
+                  </label>
+
+                  <label class="custom-checkbox">
+                    <input type="checkbox" name="allergies" value="نباتي صرف">
+                    <span class="checkbox-box">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5"></path>
+                      </svg>
+                    </span>
+                    <span class="checkbox-text">نباتي صرف</span>
+                  </label>
+
+                  <label class="custom-checkbox">
+                    <input type="checkbox" name="allergies" value="حساسية المكسرات">
+                    <span class="checkbox-box">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5"></path>
+                      </svg>
+                    </span>
+                    <span class="checkbox-text">حساسية المكسرات</span>
+                  </label>
+
+                  <label class="custom-checkbox">
+                    <input type="checkbox" name="allergies" value="حساسية المأكولات البحرية">
+                    <span class="checkbox-box">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5"></path>
+                      </svg>
+                    </span>
+                    <span class="checkbox-text">حساسية المأكولات البحرية</span>
+                  </label>
+                </div>
+
+                <label for="rsvp-other-allergies" class="form-label form-label--sub">حساسيات أو ملاحظات غذائية أخرى:</label>
+                <input id="rsvp-other-allergies" name="other_allergies" type="text" class="form-input" placeholder="مثال: حساسية البيض أو الفركتوز">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="rsvp-message" class="form-label">رسالة تهنئة للعروسين (اختياري)</label>
+              <textarea id="rsvp-message" name="message" class="form-textarea" placeholder="اكتب لنا كلمات من القلب..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path>
+                <path d="m21.854 2.147-10.94 10.939"></path>
+              </svg>
+              <span>إرسال التأكيد</span>
+            </button>
+
+            <p id="rsvp-error" class="rsvp-error hidden" role="alert"></p>
+          </form>
+
+          <!-- RSVP Yes State -->
+          <div id="rsvp-yes-state" class="rsvp-result hidden">
+            <div class="rsvp-result-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+              </svg>
+            </div>
+            <h3 class="rsvp-result-title">شكراً لتأكيد حضوركم</h3>
+            <p class="rsvp-result-copy">تسعدنا جداً معرفة أنكم ستشاركوننا فرحتنا في هذا اليوم المميز.</p>
+            <p class="rsvp-result-copy">شكراً لكونكم جزءاً من حكايتنا الجميلة.</p>
+            <p class="rsvp-result-copy">نتطلع لرؤيتكم يوم <span dir="ltr">12-1-2027</span> في قاعة إيليت بالاس — مقابل مخبز اليازجي.</p>
+            <p class="rsvp-result-sign">— م. أحمد ود. فرح</p>
+
+            <button type="button" class="btn-outline js-add-calendar">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 2v4"></path>
+                <path d="M16 2v4"></path>
+                <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+                <path d="M3 10h18"></path>
+              </svg>
+              <span>إضافة إلى التقويم</span>
+            </button>
+
+            <p class="rsvp-whatsapp-note">
+              إذا تعذر حضوركم لأي سبب، نرجو إبلاغنا مسبقاً عبر <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="text-link">واتساب</a>.
+            </p>
+            <button type="button" class="reset-reply-btn js-reset-rsvp">إرسال رد آخر</button>
+          </div>
+
+          <!-- RSVP No State -->
+          <div id="rsvp-no-state" class="rsvp-result hidden">
+            <h3 class="rsvp-result-title">شكراً لكم</h3>
+            <p class="rsvp-result-copy">نأسف لعدم تمكنكم من الحضور، وستبقون دائماً في قلوبنا في هذا اليوم السعيد.</p>
+            <p class="rsvp-result-sign">— م. أحمد ود. فرح</p>
+            <button type="button" class="reset-reply-btn js-reset-rsvp">إرسال رد آخر</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Footer -->
+    <footer class="footer">
+      <img src="./finca-assets/party.webp" alt="Guests celebrating" class="footer-party-img rvs">
+      <p class="footer-names">Ahmad <span class="footer-amp">&amp;</span> Farah</p>
+      <p class="footer-date">12-1-2027</p>
+      <a href="https://www.instagram.com/wasm.invites/" target="_blank" rel="noopener noreferrer" class="footer-ig">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+        </svg>
+        <span>wasm.invites</span>
+      </a>
+    </footer>
+
+    <!-- Gate Overlay (shown on RSVP "Yes") -->
+    <div id="gate-overlay" class="gate-overlay hidden" aria-hidden="true">
+      <video
+        id="gates-video"
+        class="gate-video"
+        src="./finca-assets/gates.mp4"
+        muted
+        playsinline
+        webkit-playsinline
+        preload="auto"
+      ></video>
+      <div id="gate-ivory-fade" class="gate-ivory-fade"></div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
