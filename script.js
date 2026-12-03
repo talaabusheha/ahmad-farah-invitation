@@ -1,7 +1,19 @@
 (() => {
   'use strict';
 
+  const VENUE_MAP_URL = "PUT_MAP_LINK_HERE";
+  const WHATSAPP_NUMBER = "9705XXXXXXXX";
   const STORAGE_KEY = 'finca_rsvp_reply_v2';
+
+  const venueMapBtn = document.getElementById('venue-map-btn');
+  if (venueMapBtn) {
+    venueMapBtn.href = VENUE_MAP_URL;
+  }
+
+  const whatsappLink = document.getElementById('whatsapp-link');
+  if (whatsappLink) {
+    whatsappLink.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+  }
 
   const cover = document.getElementById('cover');
   const sealVideo = document.getElementById('seal-video');
@@ -100,6 +112,9 @@
   const cdHours = document.getElementById('cd-hours');
   const cdMinutes = document.getElementById('cd-minutes');
   const cdSeconds = document.getElementById('cd-seconds');
+  const heartSeconds = document.getElementById('heart-seconds');
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  let lastSecondsText = '';
 
   function pad2(n) {
     return String(n).padStart(2, '0');
@@ -113,10 +128,18 @@
     const minutes = Math.floor((diff / (1000 * 60)) % 60);
     const seconds = Math.floor((diff / 1000) % 60);
 
+    const secondsText = pad2(seconds);
     cdDays.textContent = String(days);
     cdHours.textContent = pad2(hours);
     cdMinutes.textContent = pad2(minutes);
-    cdSeconds.textContent = pad2(seconds);
+    cdSeconds.textContent = secondsText;
+
+    if (heartSeconds && secondsText !== lastSecondsText && !(prefersReducedMotion && prefersReducedMotion.matches)) {
+      lastSecondsText = secondsText;
+      heartSeconds.classList.remove('beat');
+      void heartSeconds.offsetWidth;
+      heartSeconds.classList.add('beat');
+    }
   }
 
   updateCountdown();
@@ -156,13 +179,11 @@
     btn.addEventListener('click', downloadICS);
   });
 
-  // --- RSVP Form & Companion Inputs ---
+  // --- RSVP Form ---
   const rsvpForm = document.getElementById('rsvp-form');
   const rsvpName = document.getElementById('rsvp-name');
   const attendingFields = document.getElementById('attending-fields');
   const rsvpGuests = document.getElementById('rsvp-guests');
-  const companionsContainer = document.getElementById('companions-container');
-  const rsvpOtherAllergies = document.getElementById('rsvp-other-allergies');
   const rsvpMessage = document.getElementById('rsvp-message');
   const rsvpError = document.getElementById('rsvp-error');
   const rsvpYesState = document.getElementById('rsvp-yes-state');
@@ -170,41 +191,6 @@
 
   const gateOverlay = document.getElementById('gate-overlay');
   const gatesVideo = document.getElementById('gates-video');
-
-  function renderCompanions() {
-    let count = parseInt(rsvpGuests.value, 10);
-    if (Number.isNaN(count) || count < 1) count = 1;
-    if (count > 10) count = 10;
-
-    const extra = count - 1;
-    const existingValues = Array.from(companionsContainer.querySelectorAll('input')).map((i) => i.value);
-    companionsContainer.innerHTML = '';
-
-    for (let i = 0; i < extra; i++) {
-      const wrap = document.createElement('div');
-      wrap.className = 'form-group';
-
-      const label = document.createElement('label');
-      label.className = 'form-label';
-      label.setAttribute('for', `companion-${i + 2}`);
-      label.textContent = `الاسم الكامل للضيف ${i + 2}`;
-
-      const input = document.createElement('input');
-      input.type = 'text';
-      input.id = `companion-${i + 2}`;
-      input.name = `companion_${i + 2}`;
-      input.className = 'form-input';
-      input.placeholder = `أدخل اسم الضيف ${i + 2}`;
-      if (existingValues[i]) input.value = existingValues[i];
-
-      wrap.appendChild(label);
-      wrap.appendChild(input);
-      companionsContainer.appendChild(wrap);
-    }
-  }
-
-  rsvpGuests.addEventListener('input', renderCompanions);
-  rsvpGuests.addEventListener('change', renderCompanions);
 
   document.querySelectorAll('input[name="attendance"]').forEach((radio) => {
     radio.addEventListener('change', () => {
@@ -320,15 +306,6 @@
       name: nameVal,
       attendance,
       guests: attendance === 'yes' ? Math.max(1, parseInt(rsvpGuests.value, 10) || 1) : 0,
-      companions:
-        attendance === 'yes'
-          ? Array.from(companionsContainer.querySelectorAll('input')).map((i) => i.value.trim())
-          : [],
-      allergies:
-        attendance === 'yes'
-          ? Array.from(document.querySelectorAll('input[name="allergies"]:checked')).map((c) => c.value)
-          : [],
-      otherAllergies: attendance === 'yes' ? rsvpOtherAllergies.value.trim() : '',
       message: rsvpMessage.value.trim(),
       savedAt: new Date().toISOString(),
     };
@@ -353,7 +330,6 @@
       } catch (_) {}
       rsvpForm.reset();
       attendingFields.classList.add('hidden');
-      companionsContainer.innerHTML = '';
       rsvpError.classList.add('hidden');
       rsvpYesState.classList.add('hidden');
       rsvpNoState.classList.add('hidden');

@@ -168,7 +168,7 @@ body.locked {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.38);
+  background: rgba(0, 0, 0, 0.19);
 }
 
 .hero-content {
@@ -179,12 +179,14 @@ body.locked {
 
 .hero-kicker {
   font-family: 'Lora', serif;
-  font-size: 12px;
+  font-size: 15px;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.5em;
-  padding-left: 0.5em;
-  color: rgba(255, 255, 255, 0.82);
-  margin-bottom: 24px;
+  letter-spacing: 0.16em;
+  padding-left: 0.16em;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+  margin-bottom: 20px;
 }
 
 .hero-names {
@@ -200,7 +202,7 @@ body.locked {
   font-weight: 400;
   line-height: 1.25;
   color: #ffffff;
-  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.45));
 }
 
 .hero-name--ar {
@@ -217,6 +219,7 @@ body.locked {
   font-size: 26px;
   line-height: 1;
   color: var(--gold);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
   margin: 6px 0;
 }
 
@@ -231,7 +234,7 @@ body.locked {
 .hero-divider-line {
   width: 72px;
   height: 1px;
-  background-color: rgba(255, 255, 255, 0.55);
+  background-color: rgba(255, 255, 255, 0.65);
 }
 
 .hero-divider-line--wide {
@@ -241,9 +244,10 @@ body.locked {
 .hero-date {
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
-  font-size: 22px;
-  color: rgba(255, 255, 255, 0.92);
-  letter-spacing: 0.08em;
+  font-size: 23px;
+  color: rgba(255, 255, 255, 0.96);
+  letter-spacing: 0.05em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
 }
 
 .hero-cta {
@@ -262,14 +266,18 @@ body.locked {
 
 .hero-cta-text {
   font-family: 'Lora', serif;
-  font-size: 12px;
+  font-size: 15px;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.3em;
-  padding-left: 0.3em;
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
   color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
 }
 
 .hero-chevron {
+  color: #ffffff;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
   animation: bounceDown 1.5s ease-in-out infinite;
 }
 
@@ -295,12 +303,12 @@ body.locked {
 
 /* Shared section styles */
 .section {
-  padding: 72px 24px;
+  padding: 36px 24px;
   text-align: center;
 }
 
 .section--compact {
-  padding: 56px 24px;
+  padding: 44px 24px 20px;
 }
 
 .section-inner {
@@ -370,7 +378,7 @@ body.locked {
 .fam-content {
   position: relative;
   z-index: 2;
-  padding: 13.5cqw 10cqw 13cqw 25cqw;
+  padding: 12cqw 8cqw 11cqw 27cqw;
   font-family: 'Amiri', serif;
   color: var(--sage-dark);
   text-align: center;
@@ -378,24 +386,24 @@ body.locked {
 
 .fam-bismillah {
   font-family: 'El Messiri', serif;
-  font-size: 4.6cqw;
+  font-size: 4.7cqw;
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.4;
   color: var(--sage-dark);
-  margin-bottom: 2.2cqw;
+  margin-bottom: 1.4cqw;
 }
 
 .fam-verse {
   font-family: 'Amiri Quran', 'Amiri', serif;
-  font-size: 3.45cqw;
-  line-height: 1.85;
+  font-size: 3.75cqw;
+  line-height: 1.7;
   color: var(--sage-dark);
 }
 
 .fam-ayah-brace {
   color: #b78618;
   font-family: 'Amiri', serif;
-  font-size: 3.9cqw;
+  font-size: 4.3cqw;
   margin: 0 1px;
 }
 
@@ -405,32 +413,32 @@ body.locked {
 
 .fam-verse-ref {
   font-family: 'Amiri', serif;
-  font-size: 2.75cqw;
+  font-size: 3.1cqw;
   color: rgba(58, 70, 52, 0.65);
-  margin-top: 0.6cqw;
+  margin-top: 0.5cqw;
 }
 
 .fam-line-sep {
   width: 22cqw;
   height: 1px;
   background-color: rgba(183, 134, 24, 0.45);
-  margin: 2.2cqw auto;
+  margin: 1.6cqw auto;
 }
 
 .fam-opening {
   font-family: 'Amiri', serif;
-  font-size: 3.6cqw;
-  line-height: 1.6;
+  font-size: 4.15cqw;
+  line-height: 1.55;
   color: rgba(58, 70, 52, 0.88);
-  margin-bottom: 2.2cqw;
+  margin-bottom: 1.6cqw;
 }
 
 .fam-parents {
   display: grid;
   grid-template-columns: 1fr 1px 1fr;
   align-items: stretch;
-  gap: 2.2cqw;
-  margin-bottom: 2.2cqw;
+  gap: 2cqw;
+  margin-bottom: 1.6cqw;
 }
 
 .fam-parent-col {
@@ -438,25 +446,25 @@ body.locked {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.3cqw;
+  gap: 0.2cqw;
 }
 
 .fam-parent-label {
-  font-size: 2.8cqw;
-  color: rgba(58, 70, 52, 0.62);
+  font-size: 3.2cqw;
+  color: rgba(58, 70, 52, 0.65);
 }
 
 .fam-parent-name {
   font-family: 'Amiri', serif;
-  font-size: 3.9cqw;
+  font-size: 4.6cqw;
   font-weight: 700;
-  line-height: 1.45;
+  line-height: 1.4;
   color: var(--sage-dark);
 }
 
 .fam-parent-spouse {
-  font-size: 3.1cqw;
-  color: rgba(58, 70, 52, 0.72);
+  font-size: 3.5cqw;
+  color: rgba(58, 70, 52, 0.74);
 }
 
 .fam-parents-sep {
@@ -465,10 +473,10 @@ body.locked {
 }
 
 .fam-invite-line {
-  font-size: 3.6cqw;
-  line-height: 1.65;
+  font-size: 4.15cqw;
+  line-height: 1.55;
   color: rgba(58, 70, 52, 0.88);
-  margin-bottom: 1.4cqw;
+  margin-bottom: 1cqw;
 }
 
 .fam-couple {
@@ -482,9 +490,9 @@ body.locked {
 
 .fam-couple-name {
   font-family: 'El Messiri', serif;
-  font-size: 7cqw;
+  font-size: 7.3cqw;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.2;
   color: var(--sage-dark);
 }
 
@@ -492,13 +500,13 @@ body.locked {
   font-family: 'Cormorant Garamond', serif;
   font-weight: 300;
   font-style: italic;
-  font-size: 5.6cqw;
+  font-size: 5.8cqw;
   line-height: 1;
   color: var(--gold);
 }
 
 .fam-when {
-  margin-bottom: 2.2cqw;
+  margin-bottom: 1.6cqw;
 }
 
 .fam-when-row {
@@ -512,22 +520,22 @@ body.locked {
 .fam-day,
 .fam-time {
   font-family: 'Amiri', serif;
-  font-size: 3.55cqw;
-  line-height: 1.55;
+  font-size: 4.15cqw;
+  line-height: 1.45;
   color: var(--sage-dark);
 }
 
 .fam-when-dot {
   color: rgba(58, 70, 52, 0.45);
-  font-size: 3cqw;
+  font-size: 3.3cqw;
 }
 
 .fam-date-num {
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
-  font-weight: 400;
-  font-size: 5.4cqw;
-  line-height: 1.15;
+  font-weight: 500;
+  font-size: 6.2cqw;
+  line-height: 1.1;
   color: var(--sage-dark);
   letter-spacing: 0.03em;
 }
@@ -536,74 +544,161 @@ body.locked {
   width: 30cqw;
   height: 1px;
   background-color: rgba(238, 179, 43, 0.55);
-  margin: 1.6cqw auto;
+  margin: 1.2cqw auto;
 }
 
 .fam-venue {
   font-family: 'Amiri', serif;
-  font-size: 3.7cqw;
+  font-size: 3.95cqw;
   font-weight: 700;
-  line-height: 1.6;
+  line-height: 1.5;
   color: rgba(58, 70, 52, 0.92);
 }
 
 .fam-closing {
-  margin-top: 0.6cqw;
+  margin-top: 0.5cqw;
 }
 
 .fam-blessing {
   font-family: 'Amiri', serif;
-  font-size: 3.35cqw;
-  line-height: 1.6;
-  color: rgba(58, 70, 52, 0.74);
+  font-size: 3.85cqw;
+  line-height: 1.55;
+  color: rgba(58, 70, 52, 0.76);
 }
 
 .fam-sign {
   font-family: 'Amiri', serif;
-  font-size: 2.95cqw;
-  color: rgba(58, 70, 52, 0.6);
-  margin-top: 0.6cqw;
+  font-size: 3.4cqw;
+  color: rgba(58, 70, 52, 0.64);
+  margin-top: 0.4cqw;
 }
 
-/* 4. Countdown (Arabic, 4 side-by-side) */
-.countdown-section {
-  background-color: var(--countdown-bg);
-  color: #ffffff;
-  padding: 72px 20px;
-  text-align: center;
-}
-
-.countdown-grid--row {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-}
-
-.countdown-box {
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 8px;
-  padding: 16px 4px;
+.fam-map-wrap {
+  margin-top: 22px;
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
 }
 
+.btn-outline--map {
+  max-width: 220px;
+  background-color: #faf8f4;
+  font-family: 'El Messiri', serif;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* 4. Countdown (Arabic, 4 side-by-side hearts, light cream + olive) */
+.countdown-section {
+  background-color: #F3EEE4;
+  color: var(--sage-dark);
+  padding: 64px 12px;
+  text-align: center;
+}
+
+.countdown-section .section-inner {
+  max-width: 406px;
+}
+
+.countdown-section .section-title {
+  color: var(--sage-dark);
+}
+
+.countdown-section .section-subtitle {
+  color: rgba(58, 70, 52, 0.72);
+  margin-bottom: 32px;
+}
+
+.countdown-grid--row {
+  display: flex;
+  direction: ltr;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.heart-wrap {
+  position: relative;
+  width: 74px;
+  height: 68px;
+}
+
+.heart-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 4px 8px rgba(80, 70, 40, 0.08));
+}
+
+.heart-svg path {
+  fill: #FAF8F3;
+  stroke: #C9BFA6;
+  stroke-width: 1.5;
+}
+
 .countdown-number {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 400;
-  font-size: 30px;
-  line-height: 1.1;
-  color: #ffffff;
-  margin-bottom: 4px;
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'El Messiri', serif;
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1;
+  color: #4A5235;
   font-variant-numeric: tabular-nums;
+  z-index: 1;
 }
 
 .countdown-label {
+  display: block;
+  margin-top: 8px;
   font-family: 'Amiri', serif;
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.82);
+  color: #7A7560;
+}
+
+@media (min-width: 420px) {
+  .heart-wrap {
+    width: 90px;
+    height: 83px;
+  }
+
+  .countdown-number {
+    font-size: 30px;
+  }
+}
+
+@keyframes heartBeat {
+  0% {
+    transform: scale(1);
+  }
+  22% {
+    transform: scale(1.05);
+  }
+  48% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.heart-wrap--seconds.beat {
+  animation: heartBeat 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart-wrap--seconds.beat {
+    animation: none;
+  }
 }
 
 /* 5. Save the Date Artwork */
@@ -619,6 +714,36 @@ body.locked {
   display: block;
 }
 
+.save-date-details {
+  margin-top: 22px;
+  text-align: center;
+}
+
+.save-date-time {
+  font-family: 'El Messiri', serif;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--sage-dark);
+  margin-bottom: 4px;
+}
+
+.save-date-venue {
+  font-family: 'Amiri', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: rgba(58, 70, 52, 0.9);
+  margin-bottom: 18px;
+}
+
+.save-date-cal-btn {
+  max-width: 230px;
+  margin: 0 auto;
+  background-color: #faf8f4;
+  font-family: 'El Messiri', serif;
+  font-size: 15px;
+  font-weight: 500;
+}
+
 /* 6. Celebration Artwork */
 .party-img {
   width: 100%;
@@ -628,11 +753,16 @@ body.locked {
 }
 
 /* 7. RSVP */
+#rsvp {
+  padding-top: 16px;
+  padding-bottom: 40px;
+}
+
 .rings-img {
   width: 190px;
   height: auto;
   display: block;
-  margin: 0 auto 16px;
+  margin: 0 auto 8px;
 }
 
 .card--white {

@@ -119,29 +119,58 @@
           </div>
         </div>
       </div>
+
+      <div class="fam-map-wrap rv" style="--d: 0.1s">
+        <a id="venue-map-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline btn-outline--map">
+          📍 موقع القاعة
+        </a>
+      </div>
     </section>
 
     <!-- 4. Countdown Section (Arabic, 4 side-by-side) -->
     <section id="countdown" class="countdown-section" dir="rtl">
       <div class="section-inner">
-        <h2 class="section-title section-title--ar section-title--white rv">العد التنازلي</h2>
-        <p class="section-subtitle section-subtitle--ar section-subtitle--white rv" style="--d: 0.1s">لأجمل أيام حياتنا</p>
+        <h2 class="section-title section-title--ar rv">العد التنازلي</h2>
+        <p class="section-subtitle section-subtitle--ar rv" style="--d: 0.1s">لأجمل أيام حياتنا</p>
 
         <div class="countdown-grid countdown-grid--row">
-          <div class="countdown-box rvs" style="--d: 0.1s">
-            <span class="countdown-number" id="cd-days" dir="ltr">0</span>
+          <div class="countdown-item rvs" style="--d: 0.1s">
+            <div class="heart-wrap">
+              <svg class="heart-svg" viewBox="0 0 100 92" aria-hidden="true">
+                <path d="M50 88 C20 66 4 50 4 30 C4 15 15 4 29 4 C39 4 46 10 50 17 C54 10 61 4 71 4 C85 4 96 15 96 30 C96 50 80 66 50 88 Z"/>
+              </svg>
+              <span class="countdown-number" id="cd-days" dir="ltr">0</span>
+            </div>
             <span class="countdown-label">يوم</span>
           </div>
-          <div class="countdown-box rvs" style="--d: 0.16s">
-            <span class="countdown-number" id="cd-hours" dir="ltr">00</span>
+
+          <div class="countdown-item rvs" style="--d: 0.16s">
+            <div class="heart-wrap">
+              <svg class="heart-svg" viewBox="0 0 100 92" aria-hidden="true">
+                <path d="M50 88 C20 66 4 50 4 30 C4 15 15 4 29 4 C39 4 46 10 50 17 C54 10 61 4 71 4 C85 4 96 15 96 30 C96 50 80 66 50 88 Z"/>
+              </svg>
+              <span class="countdown-number" id="cd-hours" dir="ltr">00</span>
+            </div>
             <span class="countdown-label">ساعة</span>
           </div>
-          <div class="countdown-box rvs" style="--d: 0.22s">
-            <span class="countdown-number" id="cd-minutes" dir="ltr">00</span>
+
+          <div class="countdown-item rvs" style="--d: 0.22s">
+            <div class="heart-wrap">
+              <svg class="heart-svg" viewBox="0 0 100 92" aria-hidden="true">
+                <path d="M50 88 C20 66 4 50 4 30 C4 15 15 4 29 4 C39 4 46 10 50 17 C54 10 61 4 71 4 C85 4 96 15 96 30 C96 50 80 66 50 88 Z"/>
+              </svg>
+              <span class="countdown-number" id="cd-minutes" dir="ltr">00</span>
+            </div>
             <span class="countdown-label">دقيقة</span>
           </div>
-          <div class="countdown-box rvs" style="--d: 0.28s">
-            <span class="countdown-number" id="cd-seconds" dir="ltr">00</span>
+
+          <div class="countdown-item rvs" style="--d: 0.28s">
+            <div class="heart-wrap heart-wrap--seconds" id="heart-seconds">
+              <svg class="heart-svg" viewBox="0 0 100 92" aria-hidden="true">
+                <path d="M50 88 C20 66 4 50 4 30 C4 15 15 4 29 4 C39 4 46 10 50 17 C54 10 61 4 71 4 C85 4 96 15 96 30 C96 50 80 66 50 88 Z"/>
+              </svg>
+              <span class="countdown-number" id="cd-seconds" dir="ltr">00</span>
+            </div>
             <span class="countdown-label">ثانية</span>
           </div>
         </div>
@@ -152,7 +181,20 @@
     <section id="save-the-date" class="section section--compact">
       <div class="section-inner">
         <div class="save-date-frame rvs">
-          <img src="./finca-assets/save-the-date.jpg" alt="Save the Date 12-1" class="save-date-img">
+          <img src="./finca-assets/save-the-date.jpg" alt="Save the Date 12 - 1 - 2027" class="save-date-img">
+        </div>
+        <div class="save-date-details rv" style="--d: 0.1s" dir="rtl">
+          <p class="save-date-time">الثلاثاء · الساعة 6:00 مساءً</p>
+          <p class="save-date-venue">قاعة إيليت بالاس</p>
+          <button type="button" class="btn-outline save-date-cal-btn js-add-calendar">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 2v4"></path>
+              <path d="M16 2v4"></path>
+              <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+              <path d="M3 10h18"></path>
+            </svg>
+            <span>إضافة إلى التقويم</span>
+          </button>
         </div>
       </div>
     </section>
@@ -192,85 +234,6 @@
               <div class="form-group">
                 <label for="rsvp-guests" class="form-label">عدد الضيوف (شاملاً أنت)</label>
                 <input id="rsvp-guests" name="guests" type="number" min="1" max="10" value="1" class="form-input">
-              </div>
-
-              <div id="companions-container" class="companions-container"></div>
-
-              <div class="form-group dietary-group">
-                <div class="dietary-heading">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path>
-                    <path d="M12 9v4"></path>
-                    <path d="M12 17h.01"></path>
-                  </svg>
-                  <span>الحساسية الغذائية والأنظمة الخاصة</span>
-                </div>
-                <p class="dietary-sub">يهمّنا معرفة أي حساسية أو نظام غذائي خاص لضمان راحتكم. اختر كل ما ينطبق:</p>
-
-                <div class="checkbox-grid">
-                  <label class="custom-checkbox">
-                    <input type="checkbox" name="allergies" value="خالٍ من الغلوتين / السيلياك">
-                    <span class="checkbox-box">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M20 6 9 17l-5-5"></path>
-                      </svg>
-                    </span>
-                    <span class="checkbox-text">خالٍ من الغلوتين / السيلياك</span>
-                  </label>
-
-                  <label class="custom-checkbox">
-                    <input type="checkbox" name="allergies" value="خالٍ من اللاكتوز">
-                    <span class="checkbox-box">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M20 6 9 17l-5-5"></path>
-                      </svg>
-                    </span>
-                    <span class="checkbox-text">خالٍ من اللاكتوز</span>
-                  </label>
-
-                  <label class="custom-checkbox">
-                    <input type="checkbox" name="allergies" value="نباتي">
-                    <span class="checkbox-box">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M20 6 9 17l-5-5"></path>
-                      </svg>
-                    </span>
-                    <span class="checkbox-text">نباتي</span>
-                  </label>
-
-                  <label class="custom-checkbox">
-                    <input type="checkbox" name="allergies" value="نباتي صرف">
-                    <span class="checkbox-box">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M20 6 9 17l-5-5"></path>
-                      </svg>
-                    </span>
-                    <span class="checkbox-text">نباتي صرف</span>
-                  </label>
-
-                  <label class="custom-checkbox">
-                    <input type="checkbox" name="allergies" value="حساسية المكسرات">
-                    <span class="checkbox-box">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M20 6 9 17l-5-5"></path>
-                      </svg>
-                    </span>
-                    <span class="checkbox-text">حساسية المكسرات</span>
-                  </label>
-
-                  <label class="custom-checkbox">
-                    <input type="checkbox" name="allergies" value="حساسية المأكولات البحرية">
-                    <span class="checkbox-box">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M20 6 9 17l-5-5"></path>
-                      </svg>
-                    </span>
-                    <span class="checkbox-text">حساسية المأكولات البحرية</span>
-                  </label>
-                </div>
-
-                <label for="rsvp-other-allergies" class="form-label form-label--sub">حساسيات أو ملاحظات غذائية أخرى:</label>
-                <input id="rsvp-other-allergies" name="other_allergies" type="text" class="form-input" placeholder="مثال: حساسية البيض أو الفركتوز">
               </div>
             </div>
 
@@ -314,7 +277,7 @@
             </button>
 
             <p class="rsvp-whatsapp-note">
-              إذا تعذر حضوركم لأي سبب، نرجو إبلاغنا مسبقاً عبر <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="text-link">واتساب</a>.
+              إذا تعذر حضوركم لأي سبب، نرجو إبلاغنا مسبقاً عبر <a id="whatsapp-link" href="https://wa.me/9705XXXXXXXX" target="_blank" rel="noopener noreferrer" class="text-link">واتساب</a>.
             </p>
             <button type="button" class="reset-reply-btn js-reset-rsvp">إرسال رد آخر</button>
           </div>
