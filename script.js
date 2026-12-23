@@ -23,6 +23,139 @@
   let coverOpened = false;
   let coverClosed = false;
 
+  // --- Auto-scroll (starts after cover opens, pauses on user interaction) ---
+  const AUTO_SCROLL_SPEED = 42; // px per second
+  const AUTO_SCROLL_DELAY_MS = 2200;
+  const AUTO_SCROLL_RESUME_MS = 4500;
+  const rsvpSection = document.getElementById('rsvp');
+  const scrollBtnWrap = document.getElementById('scroll-btn-wrap');
+  const scrollToggleBtn = document.getElementById('scroll-toggle-btn');
+  const iconScrollPause = document.getElementById('icon-scroll-pause');
+  const iconScrollPlay = document.getElementById('icon-scroll-play');
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  let autoScrollActive = false;
+  let autoScrollRaf = null;
+  let autoScrollLastTs = 0;
+  let autoScrollPos = 0;
+  let autoScrollResumeTimer = null;
+  let userInteractedWithRsvp = false;
+  let manualPaused = false;
+
+  function updateScrollBtn(active) {
+    if (!scrollToggleBtn || !iconScrollPause || !iconScrollPlay) return;
+    iconScrollPause.classList.toggle('hidden', !active);
+    iconScrollPlay.classList.toggle('hidden', active);
+    scrollToggleBtn.setAttribute(
+      'aria-label',
+      active ? 'إيقاف التمرير التلقائي' : 'تشغيل التمرير التلقائي'
+    );
+  }
+
+  function stopAutoScroll() {
+    autoScrollActive = false;
+    if (autoScrollRaf) {
+      cancelAnimationFrame(autoScrollRaf);
+      autoScrollRaf = null;
+    }
+    clearTimeout(autoScrollResumeTimer);
+    updateScrollBtn(false);
+  }
+
+  function stepAutoScroll(ts) {
+    if (!autoScrollActive) return;
+    if (autoScrollLastTs && Math.abs(window.scrollY - autoScrollPos) > 8) {
+      pauseAutoScroll(false);
+      return;
+    }
+
+    const dt = autoScrollLastTs ? Math.min(0.05, (ts - autoScrollLastTs) / 1000) : 0;
+    autoScrollLastTs = ts;
+
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    if (autoScrollPos >= maxScroll - 1) {
+      stopAutoScroll();
+      return;
+    }
+
+    autoScrollPos = Math.min(maxScroll, autoScrollPos + AUTO_SCROLL_SPEED * dt);
+    window.scrollTo({ top: autoScrollPos, behavior: 'instant' });
+    autoScrollRaf = requestAnimationFrame(stepAutoScroll);
+  }
+
+  function startAutoScroll(force = false) {
+    if (autoScrollActive || !coverClosed) return;
+    if (!force && (userInteractedWithRsvp || manualPaused)) return;
+    if (document.body.classList.contains('locked')) return;
+    if (!force && prefersReducedMotion && prefersReducedMotion.matches) return;
+
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    if (window.scrollY >= maxScroll - 2) {
+      if (force) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } else {
+        return;
+      }
+    }
+
+    autoScrollPos = window.scrollY;
+    autoScrollLastTs = 0;
+    autoScrollActive = true;
+    updateScrollBtn(true);
+    autoScrollRaf = requestAnimationFrame(stepAutoScroll);
+  }
+
+  function pauseAutoScroll(permanent = false) {
+    stopAutoScroll();
+    if (!permanent && coverClosed && !userInteractedWithRsvp && !manualPaused) {
+      autoScrollResumeTimer = setTimeout(() => startAutoScroll(false), AUTO_SCROLL_RESUME_MS);
+    }
+  }
+
+  if (scrollToggleBtn) {
+    scrollToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (autoScrollActive) {
+        manualPaused = true;
+        pauseAutoScroll(true);
+      } else {
+        manualPaused = false;
+        userInteractedWithRsvp = false;
+        clearTimeout(autoScrollResumeTimer);
+        startAutoScroll(true);
+      }
+    });
+  }
+
+  ['wheel', 'touchstart', 'keydown'].forEach((evt) => {
+    window.addEventListener(
+      evt,
+      () => {
+        if (coverClosed) pauseAutoScroll(false);
+      },
+      { passive: true }
+    );
+  });
+
+  if (rsvpSection) {
+    rsvpSection.addEventListener('pointerdown', () => {
+      userInteractedWithRsvp = true;
+      pauseAutoScroll(true);
+    });
+    rsvpSection.addEventListener('focusin', () => {
+      userInteractedWithRsvp = true;
+      pauseAutoScroll(true);
+    });
+  }
+
+  const heroCta = document.querySelector('.hero-cta');
+  if (heroCta) {
+    heroCta.addEventListener('click', () => {
+      userInteractedWithRsvp = true;
+      pauseAutoScroll(true);
+    });
+  }
+
   // --- Cover open sequence ---
   function closeCover() {
     if (coverClosed) return;
@@ -38,6 +171,15 @@
     setTimeout(() => {
       cover.style.display = 'none';
     }, 800);
+
+    if (scrollBtnWrap) {
+      scrollBtnWrap.classList.add('visible');
+      scrollBtnWrap.setAttribute('aria-hidden', 'false');
+    }
+
+    setTimeout(() => {
+      startAutoScroll();
+    }, AUTO_SCROLL_DELAY_MS);
   }
 
   function openCover() {
@@ -113,7 +255,6 @@
   const cdMinutes = document.getElementById('cd-minutes');
   const cdSeconds = document.getElementById('cd-seconds');
   const heartSeconds = document.getElementById('heart-seconds');
-  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   let lastSecondsText = '';
 
   function pad2(n) {

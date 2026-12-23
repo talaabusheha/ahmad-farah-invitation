@@ -144,6 +144,49 @@ body.locked {
   opacity: 1;
 }
 
+/* Floating Auto-Scroll Toggle Button */
+.scroll-btn-wrap {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  padding-right: 24px;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.scroll-btn-wrap.visible {
+  opacity: 1;
+}
+
+.scroll-toggle-btn {
+  pointer-events: auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: rgba(58, 70, 52, 0.88);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.scroll-toggle-btn:active {
+  transform: scale(0.94);
+}
+
 /* 2. Hero */
 .hero {
   height: 100dvh;
